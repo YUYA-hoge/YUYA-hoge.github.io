@@ -15,10 +15,10 @@ content:
         label: 自己紹介
         type: text
       - name: industry
-        label: 業界
+        label: 経歴（卒業から就職まで）
         type: string
       - name: career
-        label: 経歴・役割
+        label: 経歴（現在）
         type: string
       - name: tabeName
         label: Tabe：アプリ名

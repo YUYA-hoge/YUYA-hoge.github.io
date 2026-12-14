@@ -2,7 +2,11 @@
 
 Public site: https://yuya-hoge.github.io/
 
-Static HTML/CSS/JavaScript hosted on GitHub Pages. The white background, Gothic typography and scroll reveals are retained. No build dependencies are required.
+Static HTML/CSS/JavaScript hosted on GitHub Pages. The interactive harbor scene uses local WebP sprites and Web Audio for optional sound. No npm build is required.
+
+Click the seal to replay the opening. Select a calendar, alarm clock or cooking pot to start a simulated coding sequence. The app menu cycles through all three App Store links. Pick the mug, bookshelf or lamp to read the profile, skills or career in the same room. The top menu opens the same views. Use the left and right arrows to change entries and Escape to close. The page displays the full text and links if JavaScript is off. The animation uses canned code fragments and does not call external AI services. Sound starts muted. The default respects reduced motion. An explicit `?play=1` link starts playback for that visit.
+
+The scene follows the visitor’s local clock. Morning starts at 05:00, daytime at 10:00 and night at 18:00. The sun or moon menu previews any period until reload. Edit the schedule and canvas animations in dist/environment.js.
 
 ## Edit with Pages CMS
 
@@ -25,7 +29,7 @@ python3 scripts/render_content.py
 python3 -m http.server 4175 --directory dist
 ```
 
-The deploy workflow runs the same renderer. It embeds the latest CMS text in HTML so the page remains readable without JavaScript; the client also loads the JSON on page load. The render step escapes text and fails on missing/empty fields rather than silently deploying invalid content.
+The deploy workflow runs the same renderer. It embeds the latest CMS text in HTML so the page remains readable without JavaScript. The render step escapes text and fails on missing/empty fields rather than silently deploying invalid content.
 
 ## Assets and content
 
@@ -33,4 +37,6 @@ The deploy workflow runs the same renderer. It embeds the latest CMS text in HTM
 - App icons: official App Store artwork for Tabe, Oki and Itsu.
 - Arrow icon: Bootstrap Icons (MIT), license in `dist/assets/bootstrap-icons-LICENSE.txt`.
 - Skill labels summarize the owner's iOS app code and public `bq-agent`, `bigquery-conversational-analytics`, and `expense-tracker` projects; no proficiency ratings or employment years are inferred.
-- Typography uses the device's Japanese Gothic fonts. CSS respects reduced-motion preferences.
+- Local Latin fonts are Jersey 10 and Pixelify Sans. Japanese uses platform fonts. See the included OFL files.
+- Game controls use Pixelarticons (MIT, license included). The room, seal sprites and AI companion were generated for this portfolio using the built-in image generator.
+- The scene art is 1487 × 1058. Percent positions in `dist/style.css` anchor the interactive elements. Edit the short in-game copy and animations in `dist/motion.js`.

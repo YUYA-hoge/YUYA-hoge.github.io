@@ -1,20 +1,38 @@
-# Release review — avatar, skills and Pages CMS
+# Yuya’s Dev Room • 画面と操作の確認
 
 final result: passed
 
-Visual truth: previously approved white/Gothic design (`../design/motion-preview/white-desktop.jpg`) and user-supplied seal avatar. Requested additions: profile icon, skills, CMS integration and GitHub Pages publication.
-Implementation evidence: `../design/publish-desktop.jpg` (1280px CSS width), `../design/publish-mobile.jpg` (390×844 CSS viewport), and `../design/publish-comparison.jpg` (combined before/after, proportionally scaled). Source desktop was 1440px wide; full-page heights intentionally differ because skills and avatar were added. Native screenshot density 1. This is a scoped before/after comparison, not an exact-pixel recreation.
+## 比較条件
 
-- Fonts: existing system Gothic hierarchy retained; headings bold, body readable. No invented slogan reintroduced.
-- Layout: avatar is 144px desktop/82px mobile, rounded without distortion. Skills align with section content and collapse to labeled vertical rows on mobile. All sections and navigation align with the existing visual system.
-- Colors: white background and neutral ink retained. Only the owner-supplied avatar introduces cyan.
-- Images: supplied avatar and current App Store icons load, preserve aspect ratios and have appropriate alternative text or decorative treatment.
-- Content: iOS skills grounded in the owner's app code; Python/BigQuery/ADK/Streamlit and web technologies grounded in public repositories. No expertise rating or years invented.
-- Focused review: full-size desktop and mobile screenshots were inspected for avatar cropping, skill wrapping, text weight and app-link readability; no additional cropped comparison was needed for these sparse sections.
-- Browser checks: all images loaded; 390px viewport scrollWidth equals innerWidth; section navigation works; browser error/warning logs empty. Reveal and reduced-motion behavior retained.
+- 原案は提案3の夜景（1487 × 1058 px）。
+- ローカルで開発室を表示し、夜空、タイトル、アザラシの位置を比較。
+- 1487 × 1058 CSS px の同一フレームに原案と実装を配置。等倍基準で両方を49%に縮小して左右に並べ、1510 × 570の画面で確認。実装にはスクロールバー分の差がある。Itsu選択、テスト成功、音声オフ。
+- 1366 × 768、390 × 844、320 × 660でも個別確認。実機検証は未実施。
 
-CMS verification: root .pages.yml parses successfully using Ruby YAML. Every configured field maps exactly to dist/content.json. All 23 text fields are rendered to HTML by scripts/render_content.py. Isolated checks verify HTML escaping and non-empty-field validation. JavaScript syntax and git whitespace checks passed. The deploy workflow renders CMS content before artifact upload, so a CMS save to main triggers the normal deployment.
+## Findings
 
-CMS account activation is a separate, incomplete external step: hosted app opens the sign-in page. Sign-in explicitly accepts Terms of Service, and GitHub App authorization may grant repository write access. No agreement or new app permission was accepted by the agent. Repository configuration is complete; owner must finish first sign-in/authorization.
+- P2 修正済み。横長の画面で月と名前が接近し、下のリンクの余白が不足。背景の移動量と選択欄の位置を変更。1366 × 768の再確認で両方に余白ができた。
+- P2 修正済み。動きの抑制時に夜空の明るさが途中で変化。光の層の静止時の不透明度を0に設定し、再比較で境目が消えた。
+- P2 修正済み。動きを減らす設定で最初の再生が無効。上部の再生ボタンとアザラシからも再生可能にし、眠り、起床、コード表示、テスト完了を確認した。
 
-No actionable P0/P1/P2 visual findings. Post-deployment URL verification follows this release commit.
+## 実装チェック
+
+- Jersey 10とPixelify Sansで文字の段差、太さ、紫の影を再現。日本語は端末のゴシック体。細い画面でも見出しやナビゲーションの欠けなし。
+- 小屋、月、海の反射、机の位置を左右比較。紺色の夜空、ミントのAI、黄色の選択表示が原案と対応。透過したアザラシの輪郭とPCの接地位置を個別に確認。
+- 吹き出し、モニター、ストアのリンク、アプリ名を確認。時計と鍋、左右キー、3作品発見の演出、再生、停止、音声切り替え、作品一覧への移動を確認。音量と音質は未評価。
+- 比較ページを含む検証タブでMutationObserverのエラーが一度出た。サイトは同APIを使っておらず、単独で開いた最終プレビューでエラー・警告は再現しなかった。
+
+## Follow-up polish
+
+- P3。作品の識別を優先して公式アイコンを角丸の背景ごと表示。ヘッダーには動きを止める操作を追加。モニターのコードとテストは開発を表現するアニメーション。
+
+## 開発室のメニューへの変更
+
+- 旧版の番号付きの5節を撤去。開発室下の会話欄で作品を選び、マグカップで自己紹介とSNS、本棚でスキル、照明で経歴を表示。ヘッダーから同じ内容を開ける。
+- 320 × 568、390 × 844、768 × 1024、844 × 390、1024 × 768、1366 × 768、通常幅で確認。幅の狭い画面ではスキル欄の行を折り返す。320 × 568 のスキル・アプリと844 × 390 のスキルで、文書・会話欄とも縦方向のはみ出しは0px。
+- 初回確認で通常幅の左右に背景の余白が出たため、背景の最小幅を部屋全体の幅に変更。横向きのスマホで机に会話欄が重なる問題は、会話中だけ部屋の位置を上げて修正。再確認でアザラシの下端から会話欄まで12pxの余白を確保。
+- 上部メニュー、各道具、会話欄の左右ボタン、Escで閉じた際のフォーカス復帰を確認。旧版にあった下へのスクロールは不要。
+
+## 時間帯と背景
+
+- 朝、昼、夜の切り替えと自動設定への復帰を確認。390 × 844 で昼空の境目を修正し、1120 × 630 で魚が画面内を泳ぐことを確認。
