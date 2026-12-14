@@ -197,6 +197,9 @@
     cancelAnimationFrame(frame)
     if (!document.hidden) frame = requestAnimationFrame(loop)
   }
+  landscape.addEventListener('load', () => landscape.parentElement.classList.add('ready'), {
+    once: true,
+  })
   select.value = 'auto'
   select.onchange = sync
   sync()
