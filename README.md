@@ -4,7 +4,7 @@ Public site: https://yuya-hoge.github.io/
 
 Static HTML/CSS/JavaScript hosted on GitHub Pages. The interactive harbor scene uses local WebP sprites and Web Audio for optional sound. No npm build is required.
 
-Click the seal to replay the opening. Select a calendar, alarm clock or cooking pot to start a simulated coding sequence. The app menu cycles through all three App Store links. Pick the mug, bookshelf or lamp to read the profile, skills or career in the same room. The top menu opens the same views. Use the left and right arrows to change entries and Escape to close. The page displays the full text and links if JavaScript is off. The animation uses canned code fragments and does not call external AI services. Sound starts muted. The default respects reduced motion. An explicit `?play=1` link starts playback for that visit.
+Click the seal to replay the opening. Select a calendar, alarm clock or cooking pot to start a simulated coding sequence. The app menu cycles through all three App Store links. Pick the mug, bookshelf or lamp to read the profile, skills or career in the same room. The top menu opens the same views. Use the left and right arrows to change entries and Escape to close. The page displays the full text and links if JavaScript is off. The animation uses canned code fragments and does not call external AI services. Sound starts muted. The scene animates automatically while the tab is visible.
 
 The scene follows the visitor’s local clock. Morning starts at 05:00, daytime at 10:00 and night at 18:00. The sun or moon menu previews any period until reload. Edit the schedule and canvas animations in dist/environment.js.
 

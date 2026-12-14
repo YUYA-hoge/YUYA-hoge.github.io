@@ -1,5 +1,4 @@
 const $ = (selector) => document.querySelector(selector)
-const root = document.documentElement
 const scene = $('.scene')
 const seal = [...document.querySelectorAll('.seal img')]
 const links = [...document.querySelectorAll('.app')]
@@ -21,9 +20,6 @@ const stories = [
     'let meal\n = menu\n .pick()\n\nlog(meal)',
   ],
 ]
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
-// The explicit replay link works even with reduced motion enabled.
-let still = motion.matches && new URLSearchParams(location.search).get('play') !== '1'
 let selected = 0
 const discovered = new Set()
 let rewarded = false
@@ -70,7 +66,6 @@ function reset() {
 }
 function build(intro = false) {
   reset()
-  if (still) return
   const [, question, code] = stories[selected]
   const delay = intro ? 720 : 0
   if (intro) {
@@ -136,7 +131,7 @@ function choose(index, opening = false) {
   store.setAttribute('aria-label', link.querySelector('h3').textContent + 'をApp Storeで見る')
   $('.preview').src = link.querySelector('.app-image img').src
   build(opening)
-  if (!still && !opening) {
+  if (!opening) {
     discovered.add(index)
     const prop = document.querySelectorAll('.object')[index]
     const actions = [
@@ -171,31 +166,11 @@ $('.choices').onkeydown = (e) => {
 }
 for (const el of document.querySelectorAll('.seal,.ai,.display')) {
   el.onclick = () => {
-    if (still) setMotion(false)
     build(el.classList.contains('seal'))
   }
 }
-function setMotion(disabled) {
-  still = disabled
-  root.classList.toggle('still', still)
-  environment.setPaused(still)
-  root.classList.toggle('animate', !still)
-  $('#toggle img').src = still ? 'assets/play.svg' : 'assets/pause.svg'
-  $('#toggle').title = still ? 'アニメーションを再生' : '動きを止める'
-  $('#toggle').setAttribute('aria-label', $('#toggle').title)
-  if (still) {
-    document.getAnimations().forEach((anim) => anim.cancel())
-    reset()
-  }
-}
-motion.onchange = (e) => setMotion(e.matches)
-$('#toggle').onclick = () => {
-  setMotion(!still)
-  if (!still) build(true)
-}
-setMotion(still)
 const atHome = !location.hash || location.hash === '#top'
-if (atHome && !still) {
+if (atHome) {
   // Queue the first sequence only after the room and opening frame are decoded.
   const ready = [$('.landscape'), ...seal].map((img) => img.decode())
   scene.classList.add('opening')
@@ -237,23 +212,21 @@ function showPage(key, source) {
   $('.next').setAttribute('aria-label', '次の' + label)
   markTabs()
   chime(587, 784)
-  if (!still) {
-    $('.sheet').animate(
+  $('.sheet').animate(
+    [
+      { opacity: 0, translate: '0 6px' },
+      { opacity: 1, translate: '0 0' },
+    ],
+    { duration: 160 },
+  )
+  if (source)
+    box.animate(
       [
-        { opacity: 0, translate: '0 6px' },
-        { opacity: 1, translate: '0 0' },
+        { scale: '.98', opacity: 0.4 },
+        { scale: '1', opacity: 1 },
       ],
-      { duration: 160 },
+      { duration: 130, easing: 'steps(4)' },
     )
-    if (source)
-      box.animate(
-        [
-          { scale: '.98', opacity: 0.4 },
-          { scale: '1', opacity: 1 },
-        ],
-        { duration: 130, easing: 'steps(4)' },
-      )
-  }
   if (source) $('#page-title').focus({ preventScroll: true })
 }
 function step(direction) {

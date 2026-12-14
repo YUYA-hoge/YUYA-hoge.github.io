@@ -391,38 +391,10 @@ nav button[aria-expanded='true'] {
     scroll-behavior: auto;
   }
 }
-.still *,
-.still *::after,
-.still *::before {
-  animation: none !important;
-  transition: none !important;
-}
-.still {
-  scroll-behavior: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  html:not(.animate) *,
-  html:not(.animate) *::after,
-  html:not(.animate) *::before {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-#toggle {
-  width: max(26px, 2cqw);
-  height: 44px;
-  margin-right: -1.9cqw;
-}
-#toggle img {
-  width: 100%;
-}
-#toggle:hover img,
 #audio:hover img {
   filter: invert(87%) sepia(89%) saturate(845%) hue-rotate(94deg);
 }
-.still #toggle img {
-  filter: invert(92%) sepia(70%) saturate(540%);
-}
+
 .object {
   position: absolute;
   background: var(--view) no-repeat;
@@ -781,10 +753,6 @@ h2:focus {
   #audio {
     min-width: 30px;
   }
-  #toggle {
-    width: 24px;
-    margin: 0;
-  }
 }
 @media (max-width: 590px) and (orientation: portrait) {
   header {
@@ -799,15 +767,11 @@ h2:focus {
   .wordmark {
     font-size: 21px;
   }
-  #audio,
-  #toggle {
+  #audio {
     grid-row: 1;
     width: 36px;
   }
 
-  #toggle img {
-    width: 22px;
-  }
   header {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -816,13 +780,9 @@ h2:focus {
     grid-row: 1;
     justify-self: start;
   }
-  #audio,
-  #toggle {
+  #audio {
     grid-column: 4;
     justify-self: end;
-  }
-  #toggle {
-    margin-right: 38px;
   }
   nav [data-page] {
     grid-row: 2;
@@ -871,8 +831,7 @@ h2:focus {
     font-size: 16px;
   }
   nav button,
-  #audio,
-  #toggle {
+  #audio {
     min-height: 28px;
     height: 28px;
   }
@@ -1067,7 +1026,7 @@ h2:focus {
     grid-row: 1;
     grid-column: 3/5;
     justify-self: end;
-    margin-right: 76px;
+    margin-right: 38px;
     width: 34px;
   }
   .time img {
@@ -1078,5 +1037,44 @@ h2:focus {
   .time {
     height: 28px;
     width: 24px;
+  }
+}
+/* Keep the desk and controls at their playable size on wide screens. */
+@media (min-aspect-ratio: 9/5) {
+  .hero {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+  .scene {
+    width: 100cqw;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .scene::before,
+  .scene::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: calc(50vw - 50% + 1px);
+    background: var(--view) left top / max(100cqw, calc((50vw - 50cqw) * 14)) 100% no-repeat;
+    transform: scaleX(-1);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .scene::before {
+    right: calc(100% - 1px);
+  }
+  .scene::after {
+    left: calc(100% - 1px);
+    background-position: right top;
+  }
+  /* Keep the sunrise outside the reflected strip. */
+  [data-period='dawn'] .scene::before {
+    background-size: max(100cqw, calc((50vw - 50cqw) * 30)) 100%;
+  }
+  .opening::before,
+  .opening::after {
+    filter: brightness(0.38) saturate(0.78);
   }
 }

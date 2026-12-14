@@ -1,5 +1,5 @@
 // Coordinates use half the artwork resolution, with extra sky and sea on tall screens.
-const environment = (() => {
+;(() => {
   const canvas = document.querySelector('#weather')
   const ctx = canvas.getContext('2d')
   const room = canvas.parentElement
@@ -12,7 +12,7 @@ const environment = (() => {
     bottom = 529,
     shallow = false,
     t = 0,
-    paused = true,
+    edge = 0,
     frame,
     previous = 0
 
@@ -38,9 +38,13 @@ const environment = (() => {
     sky = Math.max(0, Math.ceil(room.offsetTop * scale))
     bottom = Math.max(529, Math.ceil((room.parentElement.offsetHeight - room.offsetTop) * scale))
     shallow = (room.parentElement.offsetHeight - room.offsetTop) * scale < 450
+    edge = Math.max(0, Math.ceil((room.parentElement.clientWidth * scale - 744) / 2))
+    canvas.width = 744 + 2 * edge
+    canvas.style.width = canvas.width / scale + 'px'
+    canvas.style.left = -edge / scale + 'px'
     canvas.height = sky + bottom
     canvas.style.top = -sky / scale + 'px'
-    ctx.translate(0, sky)
+    ctx.translate(edge, sky)
     draw()
   }
   function pixel(x, y, w, h, color, opacity = 1) {
@@ -57,7 +61,7 @@ const environment = (() => {
   }
   function polarLights() {
     ctx.globalCompositeOperation = 'lighter'
-    for (let x = 0; x < 744; x += 2) {
+    for (let x = -edge; x < 744 + edge; x += 2) {
       const fold = sin(x * 0.023 + t * 0.58) + 0.34 * sin(x * 0.057 - t * 0.81)
       const y = round(65 + 23 * cos(x * 0.015 - t * 0.46) + 12 * fold)
       const glow =
@@ -74,7 +78,7 @@ const environment = (() => {
     ctx.globalCompositeOperation = 'source-over'
     for (let i = 0; i < 115; i++) {
       sparkle(
-        (i * 397) % 743,
+        ((i * 397) % canvas.width) - edge,
         ((i * 157.6) % (104 + sky)) - sky,
         (0.5 + 0.5 * sin(t * 2 + i * 34)) ** 5,
       )
@@ -99,7 +103,7 @@ const environment = (() => {
   }
   function gulls() {
     for (let i = 0; i < 3; i++) {
-      const x = ((t * 19 + 180 + i * 17) % 820) - 40,
+      const x = ((t * 19 + 180 + i * 17) % (canvas.width + 76)) - 40 - edge,
         y = 54 - sky * 0.44 + sin(t + x * 0.01) * 6 + [0, -11, 4][i]
       for (let a = -5; a <= 5; a++) {
         pixel(x + a, y - Math.abs(a) * sin(t * 4 + i) * 0.58, 1, 2, '#142c55', 0.82)
@@ -111,7 +115,7 @@ const environment = (() => {
     for (let i = 0; i < 460; i++) {
       const side = i < 90
       const y = side ? 232 + ((i * 11) % 26) : 403 + ((i * 53.72) % (bottom - 403))
-      const x = side ? (i % 2 ? 670 : 2) + ((i * 37.78) % 66) : (i * 437.89) % 744
+      const x = side ? (i % 2 ? 670 : 2 - edge) + ((i * 37.78) % (66 + edge)) : (i * 437.89) % 744
       if (!side && x > 540 && y < 423) continue
       const phase = t * 2.3 + x * 0.06 + y * 0.25
       const shimmer = (0.5 + 0.5 * sin(phase + sin(y * 0.88 + t))) ** 3
@@ -175,7 +179,7 @@ const environment = (() => {
     }
   }
   function draw() {
-    ctx.clearRect(0, -sky, 744, canvas.height)
+    ctx.clearRect(-edge, -sky, canvas.width, canvas.height)
     if (period === 'night') polarLights()
     else gulls()
     sea()
@@ -191,7 +195,7 @@ const environment = (() => {
   }
   function restart() {
     cancelAnimationFrame(frame)
-    if (!paused && !document.hidden) frame = requestAnimationFrame(loop)
+    if (!document.hidden) frame = requestAnimationFrame(loop)
   }
   select.value = 'auto'
   select.onchange = sync
@@ -203,10 +207,5 @@ const environment = (() => {
     restart()
   })
   setInterval(sync, 15000)
-  return {
-    setPaused(value) {
-      paused = value
-      restart()
-    },
-  }
+  restart()
 })()
